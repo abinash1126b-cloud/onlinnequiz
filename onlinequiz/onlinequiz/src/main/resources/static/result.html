@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Quiz Completed</h2>
+
+<h3 id="score"></h3>
+
+<div id="details"></div>
+
+</div>
+
+<script>
+
+document.getElementById("score").innerHTML =
+"Your Score : " + localStorage.getItem("score");
+
+let results = JSON.parse(localStorage.getItem("resultDetails"));
+
+let html = "";
+
+results.forEach((r, i) => {
+
+    if (r.userAnswer == r.correctAnswer) {
+
+        html += `
+        <p style="color:green;">
+        ✔ <b>Question ${i+1}</b><br>
+        ${r.question}<br>
+        Your Answer : ${r.userAnswer}<br>
+        Correct Answer : ${r.correctAnswer}
+        </p><hr>
+        `;
+
+    } else {
+
+        html += `
+        <p style="color:red;">
+        ❌ <b>Question ${i+1}</b><br>
+        ${r.question}<br>
+        Your Answer : ${r.userAnswer}<br>
+        Correct Answer : ${r.correctAnswer}
+        </p><hr>
+        `;
+
+    }
+
+});
+
+document.getElementById("details").innerHTML = html;
+
+</script>
+
+</body>
+</html>
